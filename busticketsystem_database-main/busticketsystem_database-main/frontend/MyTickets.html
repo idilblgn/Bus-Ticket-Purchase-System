@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Tickets - BusTicket</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            :root {
+                --primary-brown: #5D4037;
+                --light-brown: #8D6E63;
+                --orange: #FF6F00;
+                --light-orange: #FF8F00;
+                --yellow: #FFC107;
+                --light-yellow: #FFD54F;
+                --white: #FFFFFF;
+                --cream: #FFF8E1;
+                --text-dark: #3E2723;
+                --green: #4CAF50;
+                --red: #F44336;
+            }
+
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg, var(--cream) 0%, var(--light-yellow) 100%);
+                min-height: 100vh;
+                color: var(--text-dark);
+            }
+
+            /* Header */
+            header {
+                background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+                box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            nav {
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 0.8rem 2rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .logo {
+                font-size: 1.6rem;
+                font-weight: 700;
+                color: var(--white);
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                text-decoration: none;
+            }
+
+            .logo-icon {
+                background: linear-gradient(135deg, var(--orange) 0%, #ff9500 100%);
+                padding: 0.5rem 0.7rem;
+                border-radius: 12px;
+                font-size: 1.3rem;
+                box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+            }
+
+            .nav-menu {
+                display: flex;
+                gap: 0.5rem;
+                align-items: center;
+                background: rgba(255,255,255,0.05);
+                padding: 0.4rem;
+                border-radius: 12px;
+                list-style: none;
+            }
+
+            .nav-menu a {
+                color: rgba(255,255,255,0.8);
+                text-decoration: none;
+                font-weight: 500;
+                font-size: 0.9rem;
+                transition: all 0.3s ease;
+                padding: 0.6rem 1.2rem;
+                border-radius: 8px;
+                display: inline-block;
+                min-width: fit-content;
+                box-sizing: border-box;
+            }
+
+            .nav-menu a:hover {
+                background: rgba(255,255,255,0.1);
+                color: var(--white);
+            }
+
+            .nav-menu a.active {
+                background: var(--orange);
+                color: var(--white);
+                padding: 0.6rem 1.2rem;
+            }
+
+            .user-info {
+                display: flex;
+                align-items: center;
+                gap: 0.8rem;
+                color: var(--white);
+            }
+
+            .user-welcome {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                color: rgba(255,255,255,0.9);
+                font-size: 0.9rem;
+            }
+
+            .user-avatar {
+                width: 32px;
+                height: 32px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.85rem;
+                font-weight: 600;
+            }
+
+            .credit-badge {
+                display: flex;
+                align-items: center;
+                gap: 0.4rem;
+                background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+                color: white;
+                padding: 0.5rem 1rem;
+                border-radius: 25px;
+                font-weight: 600;
+                font-size: 0.85rem;
+                box-shadow: 0 4px 15px rgba(0, 184, 148, 0.3);
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .credit-badge:hover {
+                transform: scale(1.05);
+                box-shadow: 0 6px 20px rgba(0, 184, 148, 0.5);
+            }
+
+            /* Container */
+            .container {
+                max-width: 1200px;
+                margin: 2rem auto;
+                padding: 0 2rem;
+                display: grid;
+                grid-template-columns: 300px 1fr;
+                gap: 2rem;
+            }
+
+            /* Sidebar */
+            .sidebar {
+                background: var(--white);
+                padding: 2rem;
+                border-radius: 15px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+                height: fit-content;
+            }
+
+            .profile-section {
+                text-align: center;
+                padding-bottom: 1.5rem;
+                border-bottom: 2px solid var(--cream);
+                margin-bottom: 1.5rem;
+            }
+
+            .profile-avatar {
+                width: 100px;
+                height: 100px;
+                background: linear-gradient(135deg, var(--orange) 0%, var(--light-orange) 100%);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 3rem;
+                margin: 0 auto 1rem;
+                color: var(--white);
+            }
+
+            .profile-name {
+                font-size: 1.3rem;
+                font-weight: bold;
+                color: var(--primary-brown);
+                margin-bottom: 0.3rem;
+            }
+
+            .profile-email {
+                font-size: 0.9rem;
+                color: var(--light-brown);
+            }
+
+            .sidebar-menu {
+                list-style: none;
+            }
+
+            .sidebar-menu li {
+                margin-bottom: 0.5rem;
+            }
+
+            .sidebar-menu a {
+                display: flex;
+                align-items: center;
+                gap: 0.8rem;
+                padding: 0.8rem 1rem;
+                color: var(--text-dark);
+                text-decoration: none;
+                border-radius: 10px;
+                transition: all 0.3s;
+            }
+
+            .sidebar-menu a:hover,
+            .sidebar-menu a.active {
+                background: var(--cream);
+                color: var(--orange);
+            }
+
+            .credit-info {
+                background: linear-gradient(135deg, var(--orange) 0%, var(--light-orange) 100%);
+                padding: 1.5rem;
+                border-radius: 10px;
+                color: var(--white);
+                margin-top: 1.5rem;
+            }
+
+            .credit-amount {
+                font-size: 2rem;
+                font-weight: bold;
+                margin-bottom: 0.5rem;
+            }
+
+            .btn-add-credit {
+                background: var(--white);
+                color: var(--orange);
+                border: none;
+                padding: 0.6rem 1rem;
+                border-radius: 8px;
+                cursor: pointer;
+                font-weight: 600;
+                width: 100%;
+                margin-top: 0.5rem;
+            }
+
+            /* Main Content */
+            .main-content {
+                background: var(--white);
+                padding: 2rem;
+                border-radius: 15px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            }
+
+            .content-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 2rem;
+                padding-bottom: 1rem;
+                border-bottom: 2px solid var(--cream);
+            }
+
+            .content-header h2 {
+                color: var(--primary-brown);
+                margin: 0;
+                flex: 1;
+            }
+
+            #profile-section .content-header {
+                justify-content: flex-start;
+            }
+
+            #profile-section .content-header h2 {
+                width: 100%;
+            }
+
+            .filter-tabs {
+                display: flex;
+                gap: 1rem;
+            }
+
+            .filter-tab {
+                padding: 0.6rem 1.5rem;
+                border: 2px solid var(--cream);
+                background: transparent;
+                border-radius: 20px;
+                cursor: pointer;
+                transition: all 0.3s;
+                font-weight: 600;
+                color: var(--light-brown);
+            }
+
+            .filter-tab.active {
+                background: var(--orange);
+                border-color: var(--orange);
+                color: var(--white);
+            }
+
+            /* Ticket Cards */
+            .tickets-list {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            /* No Tickets Message */
+            .no-tickets {
+                text-align: center;
+                padding: 4rem 2rem;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .no-tickets-icon {
+                font-size: 4rem;
+                margin-bottom: 1rem;
+            }
+
+            .no-tickets h3 {
+                color: var(--primary-brown);
+                font-size: 1.5rem;
+                margin: 0;
+                margin-bottom: 0.5rem;
+            }
+
+            .no-tickets p {
+                color: var(--light-brown);
+                font-size: 1rem;
+                margin: 0;
+                margin-bottom: 1.5rem;
+            }
+
+            .no-tickets-btn {
+                display: inline-block;
+                text-decoration: none;
+                margin-top: 0.5rem;
+            }
+
+            .ticket-card {
+                border: 2px solid var(--cream);
+                border-radius: 15px;
+                padding: 2rem;
+                transition: all 0.3s;
+                position: relative;
+            }
+
+            .ticket-card:hover {
+                box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+                transform: translateY(-2px);
+            }
+
+            .ticket-status {
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+                padding: 0.4rem 1rem;
+                border-radius: 20px;
+                font-size: 0.85rem;
+                font-weight: 600;
+            }
+
+            .ticket-status.upcoming {
+                background: var(--green);
+                color: var(--white);
+            }
+
+            .ticket-status.completed {
+                background: var(--light-brown);
+                color: var(--white);
+            }
+
+            .ticket-status.cancelled {
+                background: var(--red);
+                color: var(--white);
+            }
+
+            .ticket-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: start;
+                margin-bottom: 1.5rem;
+            }
+
+            .company-info h3 {
+                color: var(--primary-brown);
+                font-size: 1.3rem;
+                margin-bottom: 0.3rem;
+            }
+
+            .ticket-number {
+                color: var(--light-brown);
+                font-size: 0.9rem;
+            }
+
+            .ticket-journey {
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+                align-items: center;
+                gap: 2rem;
+                margin-bottom: 1.5rem;
+                padding-bottom: 1.5rem;
+                border-bottom: 2px solid var(--cream);
+            }
+
+            .journey-point {
+                text-align: center;
+            }
+
+            .journey-time {
+                font-size: 1.8rem;
+                font-weight: bold;
+                color: var(--primary-brown);
+                margin-bottom: 0.3rem;
+            }
+
+            .journey-location {
+                font-size: 1.1rem;
+                color: var(--light-brown);
+            }
+
+            .journey-date {
+                font-size: 0.9rem;
+                color: var(--light-brown);
+                margin-top: 0.3rem;
+            }
+
+            .journey-arrow {
+                color: var(--orange);
+                font-size: 2rem;
+            }
+
+            .ticket-details {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .detail-item {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .detail-label {
+                font-size: 0.85rem;
+                color: var(--light-brown);
+                margin-bottom: 0.3rem;
+            }
+
+            .detail-value {
+                font-size: 1rem;
+                font-weight: 600;
+                color: var(--primary-brown);
+            }
+
+            .ticket-actions {
+                display: flex;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .btn {
+                padding: 0.7rem 1.5rem;
+                border: none;
+                border-radius: 10px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+
+            .btn-download {
+                background: var(--orange);
+                color: var(--white);
+            }
+
+            .btn-download:hover {
+                background: var(--light-orange);
+                transform: translateY(-2px);
+            }
+
+            .btn-cancel {
+                background: transparent;
+                border: 2px solid var(--red);
+                color: var(--red);
+            }
+
+            .btn-cancel:hover {
+                background: var(--red);
+                color: var(--white);
+            }
+
+            .btn-details {
+                background: transparent;
+                border: 2px solid var(--primary-brown);
+                color: var(--primary-brown);
+            }
+
+            .btn-details:hover {
+                background: var(--primary-brown);
+                color: var(--white);
+            }
+
+            /* ===== PROFILE SECTIONS STYLES ===== */
+            .profile-form, .topup-form, .settings-form {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .profile-form form {
+                width: 100%;
+            }
+
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 0.5rem;
+                font-weight: 600;
+                color: var(--primary-brown);
+            }
+
+            .form-group input, .form-group textarea, .form-group select {
+                width: 100%;
+                padding: 0.8rem;
+                border: 2px solid var(--cream);
+                border-radius: 8px;
+                font-size: 1rem;
+                transition: border-color 0.3s;
+            }
+
+            .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+                outline: none;
+                border-color: var(--orange);
+            }
+
+            .btn-primary {
+                background: var(--orange);
+                color: var(--white);
+                padding: 0.8rem 2rem;
+                border: none;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background 0.3s;
+                font-size: 1rem;
+            }
+
+            .btn-primary:hover {
+                background: var(--light-orange);
+            }
+
+            .profile-form .form-group:last-child {
+                margin-bottom: 0;
+            }
+
+            .profile-form .btn-primary {
+                width: 100%;
+                margin-top: 1rem;
+            }
+
+            /* Coupons Styles */
+            .coupons-list {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .coupon-card {
+                background: var(--white);
+                padding: 1.5rem;
+                border-radius: 10px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-left: 4px solid var(--green);
+                transition: all 0.3s ease;
+            }
+
+            .coupon-card:hover {
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                transform: translateY(-2px);
+            }
+
+            .coupon-card > div:first-child {
+                flex: 1;
+            }
+
+            .coupon-card.used {
+                border-left-color: var(--light-brown);
+                opacity: 0.7;
+            }
+
+            .coupon-card.expired {
+                border-left-color: var(--red);
+                opacity: 0.5;
+            }
+
+            .coupon-code {
+                font-weight: bold;
+                font-size: 1.1rem;
+                color: var(--primary-brown);
+            }
+
+            .coupon-discount {
+                font-weight: 600;
+                color: var(--green);
+            }
+
+            .coupon-expiry {
+                font-size: 0.9rem;
+                color: var(--light-brown);
+            }
+
+            .coupon-status {
+                padding: 0.3rem 0.8rem;
+                border-radius: 15px;
+                font-size: 0.8rem;
+                font-weight: 600;
+                background: var(--green);
+                color: var(--white);
+            }
+
+            .coupon-card.used .coupon-status {
+                background: var(--light-brown);
+            }
+
+            .coupon-card.expired .coupon-status {
+                background: var(--red);
+            }
+
+            /* Top Up Styles */
+            .current-credit {
+                text-align: center;
+                margin-bottom: 2rem;
+                padding: 1rem;
+                background: var(--cream);
+                border-radius: 10px;
+            }
+
+            .topup-amounts {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .amount-btn {
+                padding: 1rem;
+                border: 2px solid var(--cream);
+                background: var(--white);
+                border-radius: 8px;
+                cursor: pointer;
+                transition: all 0.3s;
+                font-weight: 600;
+            }
+
+            .amount-btn:hover, .amount-btn.selected {
+                border-color: var(--orange);
+                background: var(--light-yellow);
+            }
+
+            .custom-amount {
+                margin-bottom: 1.5rem;
+            }
+
+            .payment-methods {
+                margin-bottom: 2rem;
+            }
+
+            .payment-options {
+                display: flex;
+                gap: 2rem;
+                margin-top: 0.5rem;
+            }
+
+            .payment-options label {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                cursor: pointer;
+            }
+
+            /* Settings Styles */
+            .setting-group {
+                margin-bottom: 2rem;
+                padding: 1.5rem;
+                background: var(--cream);
+                border-radius: 10px;
+            }
+
+            .setting-group h3 {
+                margin-bottom: 1rem;
+                color: var(--primary-brown);
+            }
+
+            .setting-group label {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                margin-bottom: 0.8rem;
+                cursor: pointer;
+            }
+
+            .empty-state {
+                text-align: center;
+                padding: 4rem 2rem;
+            }
+
+            .empty-icon {
+                font-size: 5rem;
+                margin-bottom: 1rem;
+            }
+
+            .empty-text {
+                color: var(--light-brown);
+                font-size: 1.1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .btn-search-ticket {
+                background: var(--orange);
+                color: var(--white);
+                padding: 0.8rem 2rem;
+                border: none;
+                border-radius: 10px;
+                font-weight: 600;
+                cursor: pointer;
+                text-decoration: none;
+                display: inline-block;
+            }
+
+            @media (max-width: 968px) {
+                .container {
+                    grid-template-columns: 1fr;
+                }
+
+                .ticket-journey {
+                    grid-template-columns: 1fr;
+                    gap: 1rem;
+                }
+
+                .journey-arrow {
+                    transform: rotate(90deg);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🚌</span>
+                    BusTicket
+                </a>
+                <div class="nav-menu">
+                    <a href="index.html">Home</a>
+                    <a href="index.html#search-section">Trips</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="MyTickets.html" class="active">My Tickets</a>
+                </div>
+                <div class="user-info" id="header-user-info">
+                    <!-- Dinamik olarak güncellenecek -->
+                </div>
+            </nav>
+        </header>
+
+        <div class="container">
+            <!--Sidebar-->
+            <aside class="sidebar">
+                <div class="profile-section">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-name" id="sidebar-user-name">User</div>
+                    <div class="profile-email" id="sidebar-user-email">user@email.com</div>
+                </div>
+
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active">🎫 My Tickets</a></li>
+                    <li><a href="#">👤 Profile Information</a></li>
+                    <li><a href="#">💳 Top up credit</a></li>
+                    <li><a href="#">🎁 My Coupons</a></li>
+                    <li><a href="#">⚙️ Settings</a></li>
+                    <li><a href="#">🚪 Log out</a></li>
+                </ul>
+
+                <div class="credit-info">
+                    <div style="font-size: 0.9rem; margin-bottom: 0.5rem;">Current Credit</div>
+                    <div class="credit-amount" id="sidebar-credit">0 TL</div>
+                </div>
+            </aside>
+
+            <!--Main Content-->
+            <main class="main-content">
+                <div class="content-header">
+                    <h2>My Tickets</h2>
+                    <div class="filter-tabs">
+                        <button class="filter-tab active">All of them</button>
+                        <button class="filter-tab">Upcoming</button>
+                        <button class="filter-tab">History</button>
+                        <button class="filter-tab">Cancelled</button>
+                    </div>
+                </div>
+
+                <div class="tickets-list">
+                    <!-- Tickets will be loaded dynamically from API -->
+                </div>
+            </main>
+
+            <!-- Profile Information Section -->
+            <div id="profile-section" class="main-content" style="display: none;">
+                <div class="content-header">
+                    <h2>Profile Information</h2>
+                </div>
+                <div class="profile-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" value="" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" value="" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" value="" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="birthDate">Birth Date</label>
+                            <input type="date" id="birthDate" value="">
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- My Coupons Section -->
+            <div id="coupons-section" class="main-content" style="display: none;">
+                <div class="content-header">
+                    <h2>My Coupons</h2>
+                </div>
+                <div class="coupons-list">
+                    <!-- Coupons will be loaded dynamically from API -->
+                </div>
+            </div>
+
+            <!-- Top Up Credit Section -->
+            <div id="topup-section" class="main-content" style="display: none;">
+                <div class="content-header">
+                    <h2>Top Up Credit</h2>
+                </div>
+                <div class="topup-form">
+                    <div class="current-credit">
+                        <h3 id="topup-current-credit">Current Credit: 0 TL</h3>
+                    </div>
+                    <div class="topup-amounts">
+                        <button class="amount-btn" data-amount="50">50 TL</button>
+                        <button class="amount-btn" data-amount="100">100 TL</button>
+                        <button class="amount-btn" data-amount="250">250 TL</button>
+                        <button class="amount-btn" data-amount="500">500 TL</button>
+                    </div>
+                    <div class="custom-amount">
+                        <label for="customAmount">Custom Amount</label>
+                        <input type="number" id="customAmount" placeholder="Enter amount" min="10" max="1000">
+                    </div>
+                    <div class="payment-methods">
+                        <h4>Payment Method</h4>
+                        <div class="payment-options">
+                            <label><input type="radio" name="payment" value="card" checked> Credit Card</label>
+                            <label><input type="radio" name="payment" value="bank"> Bank Transfer</label>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="topup-btn">Add Credit</button>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings-section" class="main-content" style="display: none;">
+                <div class="content-header">
+                    <h2>Settings</h2>
+                </div>
+                <div class="settings-form">
+                    <div class="setting-group">
+                        <h3>Notifications</h3>
+                        <label><input type="checkbox" checked> Email notifications</label>
+                        <label><input type="checkbox" checked> SMS notifications</label>
+                        <label><input type="checkbox"> Push notifications</label>
+                    </div>
+                    <div class="setting-group">
+                        <h3>Privacy</h3>
+                        <label><input type="checkbox" checked> Show profile to other users</label>
+                        <label><input type="checkbox"> Allow marketing emails</label>
+                    </div>
+                    <div class="setting-group">
+                        <h3>Language</h3>
+                        <select>
+                            <option value="en" selected>English</option>
+                            <option value="tr">Türkçe</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary">Save Settings</button>
+                </div>
+            </div>
+        </div>
+
+
+        <script>
+            // ===== API CONFIGURATION =====
+            const API_URL = 'http://localhost:5000/api';
+            let allTickets = [];
+            let userCredit = 0;
+
+            // ===== CHECK LOGIN =====
+            function checkLogin() {
+                const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+                if (!isLoggedIn) {
+                    window.location.href = 'login.html';
+                    return false;
+                }
+                return true;
+            }
+
+            // ===== LOAD USER DATA =====
+            function loadUserData() {
+                const user = JSON.parse(localStorage.getItem('user') || '{}');
+                userCredit = user.credit_balance || 0;
+                
+                const fullName = `${user.first_name || 'User'} ${user.last_name || ''}`.trim();
+                const initials = (user.first_name?.[0] || 'U').toUpperCase();
+
+                // Update header with new modern style
+                const headerUserInfo = document.getElementById('header-user-info');
+                if (headerUserInfo) {
+                    headerUserInfo.innerHTML = `
+                        <div class="user-welcome">
+                            <div class="user-avatar">${initials}</div>
+                            <span>${user.first_name || 'User'}</span>
+                        </div>
+                        <a href="loadCredit.html" class="credit-badge" style="text-decoration: none; color: white;" title="Bakiye Yükle">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                            ${userCredit.toLocaleString('tr-TR')} ₺
+                        </a>
+                    `;
+                }
+
+                // Update sidebar
+                const sidebarName = document.getElementById('sidebar-user-name');
+                const sidebarEmail = document.getElementById('sidebar-user-email');
+                const sidebarCredit = document.getElementById('sidebar-credit');
+                if (sidebarName) sidebarName.textContent = fullName;
+                if (sidebarEmail) sidebarEmail.textContent = user.email || '';
+                if (sidebarCredit) sidebarCredit.textContent = `${userCredit.toLocaleString('tr-TR')} ₺`;
+
+                // Update profile form
+                const fullNameInput = document.getElementById('fullName');
+                const emailInput = document.getElementById('email');
+                const phoneInput = document.getElementById('phone');
+                const birthDateInput = document.getElementById('birthDate');
+                const addressInput = document.getElementById('address');
+                
+                if (fullNameInput) fullNameInput.value = fullName;
+                if (emailInput) emailInput.value = user.email || '';
+                if (phoneInput) phoneInput.value = user.phone || '';
+                if (birthDateInput && user.birth_date) birthDateInput.value = user.birth_date;
+                if (addressInput) addressInput.value = user.address || '';
+
+                // Update top-up section
+                const topupCredit = document.getElementById('topup-current-credit');
+                if (topupCredit) topupCredit.textContent = `Current Credit: ${userCredit.toLocaleString('tr-TR')} ₺`;
+            }
+
+            // ===== LOAD TICKETS =====
+            async function loadTickets() {
+                const ticketsList = document.querySelector('.tickets-list');
+                ticketsList.innerHTML = '<div style="text-align: center; padding: 2rem;">Loading tickets...</div>';
+
+                try {
+                    const response = await fetch(`${API_URL}/tickets`, {credentials: 'include'});
+                    const data = await response.json();
+
+                    if (data.success && data.tickets.length > 0) {
+                        allTickets = data.tickets;
+                        displayTickets(data.tickets);
+                    } else {
+                        ticketsList.innerHTML = `
+                            <div class="no-tickets">
+                                <div class="no-tickets-icon">🎫</div>
+                                <h3>No tickets yet</h3>
+                                <p>Start your journey by booking a ticket!</p>
+                                <a href="index.html" class="btn btn-primary no-tickets-btn">Search Trips</a>
+                            </div>
+                        `;
+                    }
+                } catch (error) {
+                    console.error('Error loading tickets:', error);
+                    ticketsList.innerHTML = '<div style="text-align: center; padding: 2rem; color: red;">Error loading tickets</div>';
+                }
+            }
+
+            // ===== DISPLAY TICKETS =====
+            function displayTickets(tickets) {
+                const ticketsList = document.querySelector('.tickets-list');
+                ticketsList.innerHTML = '';
+
+                tickets.forEach(ticket => {
+                    const statusClass = ticket.Status === 'Cancelled' ? 'cancelled' : 
+                                       ticket.Status === 'Completed' ? 'completed' : 'upcoming';
+                    
+                    const departureDate = new Date(ticket.DepartureDate).toLocaleDateString('en-US', {
+                        year: 'numeric', month: 'long', day: 'numeric'
+                    });
+
+                    const ticketHtml = `
+                        <div class="ticket-card" data-ticket-id="${ticket.TicketID}" data-status="${statusClass}">
+                            <div class="ticket-header">
+                                <div class="company-info">
+                                    <span class="company-name">${ticket.CompanyName || 'Bus Company'}</span>
+                                    <span class="ticket-id">#${ticket.TicketID}</span>
+                                </div>
+                                <span class="ticket-status ${statusClass}">${ticket.Status || 'Upcoming'}</span>
+                            </div>
+
+                            <div class="ticket-journey">
+                                <div class="journey-point">
+                                    <div class="journey-time">${(ticket.DepartureTime || '').substring(0, 5)}</div>
+                                    <div class="journey-location">${ticket.DepartureCity || ''}</div>
+                                    <div class="journey-date">${departureDate}</div>
+                                </div>
+                                <div class="journey-arrow">→</div>
+                                <div class="journey-point">
+                                    <div class="journey-time">${(ticket.ArrivalTime || '').substring(0, 5)}</div>
+                                    <div class="journey-location">${ticket.ArrivalCity || ''}</div>
+                                    <div class="journey-date">${departureDate}</div>
+                                </div>
+                            </div>
+
+                            <div class="ticket-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Passenger</span>
+                                    <span class="detail-value">${ticket.PassengerName || '-'}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Seat</span>
+                                    <span class="detail-value">${ticket.SeatNumber || '-'}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Price</span>
+                                    <span class="detail-value">${ticket.PaidAmount || 0} TL</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Duration</span>
+                                    <span class="detail-value">${formatDuration(ticket.DurationMinutes)}</span>
+                                </div>
+                            </div>
+
+                            <div class="ticket-actions">
+                                <button class="btn btn-download" onclick="downloadTicket(${ticket.TicketID})">Download PDF</button>
+                                ${ticket.Status !== 'Cancelled' && ticket.Status !== 'Completed' ? 
+                                    `<button class="btn btn-cancel" onclick="cancelTicket(${ticket.TicketID})">Cancel</button>` : ''}
+                                <button class="btn btn-details" onclick="viewTicketDetails(${ticket.TicketID})">Details</button>
+                            </div>
+                        </div>
+                    `;
+
+                    ticketsList.insertAdjacentHTML('beforeend', ticketHtml);
+                });
+            }
+
+            function formatDuration(minutes) {
+                if (!minutes) return '-';
+                const hours = Math.floor(minutes / 60);
+                const mins = minutes % 60;
+                return `${hours}h ${mins}m`;
+            }
+
+            // ===== CANCEL TICKET =====
+            async function cancelTicket(ticketId) {
+                if (!confirm('Are you sure you want to cancel this ticket? The amount will be refunded to your credit.')) {
+                    return;
+                }
+
+                try {
+                    const response = await fetch(`${API_URL}/tickets/${ticketId}/cancel`, {
+                        method: 'POST',
+                        credentials: 'include'
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        alert(data.message || 'Ticket cancelled successfully!');
+                        
+                        // Update local storage
+                        const user = JSON.parse(localStorage.getItem('user') || '{}');
+                        user.credit_balance = data.new_credit_balance;
+                        localStorage.setItem('user', JSON.stringify(user));
+                        
+                        loadUserData();
+                        loadTickets();
+                    } else {
+                        alert(data.message || 'Failed to cancel ticket.');
+                    }
+                } catch (error) {
+                    console.error('Cancel error:', error);
+                    alert('Error cancelling ticket.');
+                }
+            }
+
+            function downloadTicket(ticketId) {
+                alert('Generating PDF for ticket #' + ticketId + '...\n(This feature requires server-side PDF generation)');
+            }
+
+            function viewTicketDetails(ticketId) {
+                const ticket = allTickets.find(t => t.TicketID === ticketId);
+                if (ticket) {
+                    alert(`Ticket #${ticketId}\n\nRoute: ${ticket.DepartureCity} → ${ticket.ArrivalCity}\nPassenger: ${ticket.PassengerName}\nSeat: ${ticket.SeatNumber}\nPrice: ${ticket.PaidAmount} TL\nStatus: ${ticket.Status}`);
+                }
+            }
+
+            // ===== FILTER TICKETS =====
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filterType = this.textContent.toLowerCase();
+                    filterTickets(filterType);
+                });
+            });
+
+            function filterTickets(filterType) {
+                const tickets = document.querySelectorAll('.ticket-card');
+                
+                tickets.forEach(ticket => {
+                    const status = ticket.dataset.status || '';
+                    let shouldShow = false;
+                    
+                    switch (filterType) {
+                        case 'all of them':
+                            shouldShow = true;
+                            break;
+                        case 'upcoming':
+                            shouldShow = status === 'upcoming';
+                            break;
+                        case 'history':
+                            shouldShow = status === 'completed';
+                            break;
+                        case 'cancelled':
+                            shouldShow = status === 'cancelled';
+                            break;
+                        default:
+                            shouldShow = true;
+                    }
+                    
+                    ticket.style.display = shouldShow ? 'block' : 'none';
+                });
+            }
+
+            // ===== LOAD COUPONS =====
+            async function loadCoupons() {
+                const couponsList = document.querySelector('.coupons-list');
+                if (!couponsList) return;
+
+                // Define static coupons
+                const staticCoupons = [
+                    {
+                        CouponCode: 'DISCOUNT10',
+                        DiscountRate: 10,
+                        ExpiryDate: new Date('2026-12-31').toISOString(),
+                        IsUsed: false
+                    },
+                    {
+                        CouponCode: 'DISCOUNT20',
+                        DiscountRate: 20,
+                        ExpiryDate: new Date('2026-12-31').toISOString(),
+                        IsUsed: false
+                    }
+                ];
+
+                // Try to load from API first, fallback to static coupons
+                try {
+                    const response = await fetch(`${API_URL}/coupons`, {credentials: 'include'});
+                    const data = await response.json();
+
+                    if (data.success && data.coupons && data.coupons.length > 0) {
+                        displayCoupons(data.coupons);
+                    } else {
+                        displayCoupons(staticCoupons);
+                    }
+                } catch (error) {
+                    console.error('Error loading coupons from API, using static coupons:', error);
+                    displayCoupons(staticCoupons);
+                }
+            }
+
+            function displayCoupons(coupons) {
+                const couponsList = document.querySelector('.coupons-list');
+                if (!couponsList) return;
+
+                if (coupons.length === 0) {
+                    couponsList.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">🎁</div>
+                            <div class="empty-text">No coupons available</div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                couponsList.innerHTML = coupons.map(coupon => {
+                    const isExpired = new Date(coupon.ExpiryDate) < new Date();
+                    const statusClass = coupon.IsUsed ? 'used' : (isExpired ? 'expired' : 'active');
+                    const statusText = coupon.IsUsed ? 'Used' : (isExpired ? 'Expired' : 'Active');
+                    
+                    return `
+                        <div class="coupon-card ${statusClass}">
+                            <div>
+                                <div class="coupon-code">${coupon.CouponCode}</div>
+                                <div class="coupon-details" style="margin-top: 0.5rem;">
+                                    <div class="coupon-discount">${coupon.DiscountRate}% Discount</div>
+                                    <div class="coupon-expiry">Expires: ${new Date(coupon.ExpiryDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+                                </div>
+                            </div>
+                            <div class="coupon-status">${statusText}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // ===== TOP UP CREDIT =====
+            let selectedTopupAmount = 0;
+
+            document.querySelectorAll('.amount-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedTopupAmount = parseInt(this.dataset.amount);
+                    document.getElementById('customAmount').value = '';
+                });
+            });
+
+            document.getElementById('customAmount').addEventListener('input', function() {
+                document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+                selectedTopupAmount = parseInt(this.value) || 0;
+            });
+
+            document.getElementById('topup-btn').addEventListener('click', async function() {
+                const customAmount = document.getElementById('customAmount').value;
+                const amount = customAmount ? parseInt(customAmount) : selectedTopupAmount;
+                const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+
+                if (!amount || amount <= 0) {
+                    alert('Please select or enter an amount.');
+                    return;
+                }
+
+                if (!confirm(`Add ${amount} TL to your account?`)) return;
+
+                this.disabled = true;
+                this.textContent = 'Processing...';
+
+                try {
+                    const response = await fetch(`${API_URL}/credit/add`, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        credentials: 'include',
+                        body: JSON.stringify({
+                            amount: amount,
+                            payment_method: paymentMethod === 'card' ? 'CreditCard' : 'BankTransfer'
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        alert(data.message || `${amount} TL added to your account!`);
+                        
+                        // Update local storage
+                        const user = JSON.parse(localStorage.getItem('user') || '{}');
+                        user.credit_balance = data.new_credit_balance;
+                        localStorage.setItem('user', JSON.stringify(user));
+                        
+                        loadUserData();
+                    } else {
+                        alert(data.message || 'Failed to add credit.');
+                    }
+                } catch (error) {
+                    console.error('Top-up error:', error);
+                    alert('Error adding credit.');
+                } finally {
+                    this.disabled = false;
+                    this.textContent = 'Add Credit';
+                }
+            });
+
+            // ===== SIDEBAR NAVIGATION =====
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    document.querySelectorAll('.sidebar-menu a').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    document.querySelectorAll('.main-content').forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    
+                    const linkText = this.textContent.toLowerCase();
+                    
+                    if (linkText.includes('my tickets')) {
+                        document.querySelector('.main-content:first-of-type').style.display = 'block';
+                    } else if (linkText.includes('profile')) {
+                        document.getElementById('profile-section').style.display = 'block';
+                    } else if (linkText.includes('top up')) {
+                        document.getElementById('topup-section').style.display = 'block';
+                    } else if (linkText.includes('coupons')) {
+                        document.getElementById('coupons-section').style.display = 'block';
+                        loadCoupons();
+                    } else if (linkText.includes('settings')) {
+                        document.getElementById('settings-section').style.display = 'block';
+                    } else if (linkText.includes('log out')) {
+                        if (confirm('Are you sure you want to log out?')) {
+                            localStorage.removeItem('isLoggedIn');
+                            localStorage.removeItem('user');
+                            window.location.href = 'index.html';
+                        }
+                    }
+                });
+            });
+
+            // ===== PROFILE UPDATE =====
+            document.querySelector('#profile-section form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const nameParts = document.getElementById('fullName').value.split(' ');
+                const firstName = nameParts[0];
+                const lastName = nameParts.slice(1).join(' ');
+                
+                try {
+                    const response = await fetch(`${API_URL}/profile`, {
+                        method: 'PUT',
+                        headers: {'Content-Type': 'application/json'},
+                        credentials: 'include',
+                        body: JSON.stringify({
+                            first_name: firstName,
+                            last_name: lastName,
+                            phone: document.getElementById('phone').value,
+                            address: document.getElementById('address').value
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        alert('Profile updated successfully!');
+                        const user = JSON.parse(localStorage.getItem('user') || '{}');
+                        user.first_name = firstName;
+                        user.last_name = lastName;
+                        localStorage.setItem('user', JSON.stringify(user));
+                        loadUserData();
+                    } else {
+                        alert(data.message || 'Failed to update profile.');
+                    }
+                } catch (error) {
+                    console.error('Profile update error:', error);
+                    alert('Error updating profile.');
+                }
+            });
+
+            // ===== SETTINGS =====
+            document.querySelector('#settings-section .btn-primary').addEventListener('click', function() {
+                alert('Settings saved successfully!');
+            });
+
+            // ===== CHECK URL PARAMETER FOR SECTION =====
+            function checkURLParameter() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const section = urlParams.get('section');
+                
+                if (section === 'profile') {
+                    // Hide all sections
+                    document.querySelectorAll('.main-content').forEach(s => {
+                        s.style.display = 'none';
+                    });
+                    
+                    // Show profile section
+                    document.getElementById('profile-section').style.display = 'block';
+                    
+                    // Update sidebar active link
+                    document.querySelectorAll('.sidebar-menu a').forEach(l => {
+                        l.classList.remove('active');
+                        if (l.textContent.toLowerCase().includes('profile')) {
+                            l.classList.add('active');
+                        }
+                    });
+                }
+            }
+
+            // ===== INITIALIZATION =====
+            document.addEventListener('DOMContentLoaded', function() {
+                if (!checkLogin()) return;
+                loadUserData();
+                loadTickets();
+                checkURLParameter(); // Check if we should show profile section
+            });
+        </script>
+
+    </body>
+</html>
